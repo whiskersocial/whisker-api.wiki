@@ -195,7 +195,6 @@ Gets user information.
 **Parameters:**
 * `user` or `userId` (URL, required)
 	* Username or ID of user, depending on URL format
-	* `user` is recommended, `userId` should only be used when you only have an ID (ie. `post.parent_id`)
 
 **Returns:**
 * `user`: Username
@@ -215,7 +214,6 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 **Parameters:**
 * `user` or `userId` (URL, required)
 	* Username or ID of user, depending on URL format
-	* `user` is recommended, `userId` should only be used when you only have an ID (ie. `post.parent_id`)
 * `page` (URL)
 	* Page of results, each is 50 posts
 	* Defaults to 0
@@ -240,7 +238,6 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 **Parameters:**
 * `user` or `userId` (URL, required)
 	* Username or ID of user, depending on URL format
-	* `user` is recommended, `userId` should only be used when you only have an ID (ie. `post.parent_id`)
 * `page` (URL)
 	* Page of results, each is 50 posts
 	* Defaults to 0
@@ -265,7 +262,6 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 **Parameters:**
 * `user` or `userId` (URL, required)
 	* Username or ID of user, depending on URL format
-	* `user` is recommended, `userId` should only be used when you only have an ID (ie. `post.parent_id`)
 * `page` (URL)
 	* Page of results, each is 50 posts
 	* Defaults to 0
