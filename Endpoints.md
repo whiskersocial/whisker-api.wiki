@@ -219,12 +219,16 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 	* Defaults to 0
 
 **Returns:**
-* Array of `posts`:
+* `length`: Amount of replies
+* `pages`: Number of pages of posts
+* `posts`: Array of `Post`s
 	* `_id`: Post ID
 	* `user_id`: ID of user who posted
 	* `title`: Post title (if applicable)
 	* `parent_id`: ID of parent comment (if applicable)
 	* `text`: Body text associated with post
+	* `created_at`: Time of creation (ISO 8601)
+	* `updated_at`: Time of most recent edit (ISO 8601)
 
 **Errors:**
 * 404: User not found.
@@ -243,12 +247,16 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 	* Defaults to 0
 
 **Returns:**
-* Array of `posts`:
+* `length`: Amount of replies
+* `pages`: Number of pages of posts
+* `posts`: Array of `Post`s
 	* `_id`: Post ID
 	* `user_id`: ID of user who posted
 	* `title`: Post title (if applicable)
 	* `parent_id`: ID of parent comment (if applicable)
 	* `text`: Body text associated with post
+	* `created_at`: Time of creation (ISO 8601)
+	* `updated_at`: Time of most recent edit (ISO 8601)
 
 **Errors:**
 * 404: User not found.
@@ -267,12 +275,16 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 	* Defaults to 0
 
 **Returns:**
-* Array of `posts`:
+* `length`: Amount of replies
+* `pages`: Number of pages of replies
+* `replies`: Array of `Post`s
 	* `_id`: Post ID
 	* `user_id`: ID of user who posted
 	* `title`: Post title (if applicable)
 	* `parent_id`: ID of parent comment (if applicable)
 	* `text`: Body text associated with post
+	* `created_at`: Time of creation (ISO 8601)
+	* `updated_at`: Time of most recent edit (ISO 8601)
 
 **Errors:**
 * 404: User not found.
@@ -288,12 +300,16 @@ Gets post information.
 **Returns:**
 * `_id`: Post ID
 * `user_id`: ID of user who posted
+* `user`: Username of user with `user_id`
 * `title`: Post title (if applicable)
 * `parent_id`: ID of parent comment (if applicable)
 * `text`: Body text associated with post
+* `created_at`: Time of creation (ISO 8601)
+* `updated_at`: Time of most recent edit (ISO 8601)
 
 **Errors:**
 * 404: Post not found.
+* 500: Internal server error.
 
 
 ### `GET /posts/:post/replies/:page`
@@ -309,12 +325,17 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 	* Defaults to 0
 
 **Returns:**
-* Array of `posts`:
+* `length`: Amount of replies
+* `pages`: Number of pages of replies
+* `replies`: Array of `Post`s
 	* `_id`: Post ID
 	* `user_id`: ID of user who posted
+	* `user`: Username of user with `user_id`
 	* `title`: Post title (if applicable)
 	* `parent_id`: ID of parent comment (if applicable)
 	* `text`: Body text associated with post
+	* `created_at`: Time of creation (ISO 8601)
+	* `updated_at`: Time of most recent edit (ISO 8601)
 
 **Errors:**
 * 404: Post not found.
