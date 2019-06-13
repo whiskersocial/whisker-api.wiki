@@ -31,6 +31,8 @@ Creates a user.
 	* Desired username
 * `pass` (request body, required)
 	* Password
+* `bio`
+	* User biography
 * `jwt_exp` (request body)
 	* How long it takes JWT to expire
 	* Number of seconds or a [formatted string](https://github.com/zeit/ms)
@@ -76,6 +78,8 @@ Requires authentication.
 	* New username
 * `pass` (request body)
 	* New password
+* `bio`
+	* User biography
 * `jwt_exp` (request body)
 	* How long it takes JWT to expire
 	* Number of seconds or a [formatted string](https://github.com/zeit/ms)
@@ -201,6 +205,8 @@ Gets user information.
 	*  Username
 * `_id`: User ID
 	* ID of user
+* `bio`
+	* User biography
 
 **Errors:**
 * 404: User not found.
@@ -299,11 +305,11 @@ Gets post information.
 
 **Returns:**
 * `_id`: Post ID
-* `user_id`: ID of user who posted
-* `user`: Username of user with `user_id`
-* `title`: Post title (if applicable)
+* `user_id`: ID of user who posted or `-1` if user or post is deleted
+* `user`: Username of user with `user_id` or `{deleted: true}` if user or post is deleted
+* `title`: Post title (if applicable) or `{deleted: true}` if post is deleted
 * `parent_id`: ID of parent comment (if applicable)
-* `text`: Body text associated with post
+* `text`: Body text associated with post or `{deleted: true}` if post is deleted
 * `created_at`: Time of creation (ISO 8601)
 * `updated_at`: Time of most recent edit (ISO 8601)
 
@@ -329,11 +335,11 @@ If `page` is supplied, returns latest 50 before and including post # `page*50`.
 * `pages`: Number of pages of replies
 * `replies`: Array of `Post`s
 	* `_id`: Post ID
-	* `user_id`: ID of user who posted
-	* `user`: Username of user with `user_id`
-	* `title`: Post title (if applicable)
+	* `user_id`: ID of user who posted or `-1` if user or post is deleted
+	* `user`: Username of user with `user_id` or `{deleted: true}` if user or post is deleted
+	* `title`: Post title (if applicable) or `{deleted: true}` if post is deleted
 	* `parent_id`: ID of parent comment (if applicable)
-	* `text`: Body text associated with post
+	* `text`: Body text associated with post or `{deleted: true}` if post is deleted
 	* `created_at`: Time of creation (ISO 8601)
 	* `updated_at`: Time of most recent edit (ISO 8601)
 
